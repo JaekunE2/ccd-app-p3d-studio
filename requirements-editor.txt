@@ -1,0 +1,2 @@
+open3d>=0.18
+trimesh>=4.0

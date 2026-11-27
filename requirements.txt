@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+laspy>=2.5
+plyfile>=1.0

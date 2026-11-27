@@ -1,0 +1,44 @@
+{
+  "id": "p3d-studio",
+  "name": "P3D Studio",
+  "version": "1.0.4",
+  "description": "Point-cloud, mesh and 3D Gaussian Splatting viewer with a point-cloud editor (merge, align, crop, save) for handheld LiDAR + 360 camera captures.",
+  "usage": "1. Install, entering a data folder (your captures and results stay there).\n2. Press Start, then open the View tab.\n3. No captures yet? Press 'Make sample scene' to try the viewer and the editor (/editor) on a small synthetic room.\n4. Stop releases the port.",
+  "purpose": "A local web studio for checking LiDAR scans, meshes and splats, and for combining several scans into one cloud without a desktop CAD tool.",
+  "requires": {"ccd": ">=1.0.0", "plugins": ["web-apps"]},
+  "type": "url",
+  "entryUrl": "http://127.0.0.1:{{P3D_PORT}}/",
+  "store": {
+    "tagline": "LiDAR point clouds, meshes and splats in the browser, with a cloud editor",
+    "category": "3D·디지털트윈",
+    "icon": "icon.svg",
+    "screenshots": ["screenshots/viewer.png", "screenshots/editor.png"]
+  },
+  "settings": [
+    { "key": "P3D_DATA_DIR", "label": "Data folder", "type": "path", "required": true,
+      "description": "Captures (raw/), results (work/), editor saves (edits/) and UI state live here. Nothing is written outside it." },
+    { "key": "P3D_PORT", "label": "Port", "type": "number", "default": "5180",
+      "description": "Local port of the studio (loopback only). Pick another one if it is taken." },
+    { "key": "P3D_RAW_ROOTS", "label": "Extra capture folders", "type": "text", "default": "",
+      "description": "Optional, ';'-separated folders that hold SN_*/SLAM_PRJ_* captures (default: <data>/raw)." },
+    { "key": "P3D_PIPELINE_DIR", "label": "Pipeline scripts folder", "type": "path", "default": "",
+      "description": "Optional. Folder with the processing step scripts (calibrate.py, colorize.py, ...). Viewer and editor work without it." },
+    { "key": "P3D_VIEWER_DIR", "label": "Published viewer folder", "type": "path", "default": "",
+      "description": "Optional. A shared viewer folder served at /nas for the editor." },
+    { "key": "P3D_PYTHON", "label": "Existing Python", "type": "path", "default": "",
+      "description": "Optional. A python.exe that already has the requirements. Empty = setup creates .venv in the app folder." },
+    { "key": "P3D_EDITOR_DEPS", "label": "Install editor alignment tools (Open3D, trimesh)", "type": "bool", "default": "1",
+      "description": "Needed for ICP / global alignment and voxel merge in the editor (about 500 MB)." }
+  ],
+  "setupTimeoutSec": 1800,
+  "keepOnUpdate": [".venv", "data", "logs"],
+  "actions": [
+    { "id": "start", "label": "Start", "kind": "command",
+      "cmd": "powershell -NoProfile -ExecutionPolicy Bypass -File start.ps1", "timeoutSec": 900 },
+    { "id": "stop", "label": "Stop", "kind": "command",
+      "cmd": "powershell -NoProfile -ExecutionPolicy Bypass -File stop.ps1", "timeoutSec": 60 },
+    { "id": "sample", "label": "Make sample scene", "kind": "command",
+      "cmd": "powershell -NoProfile -ExecutionPolicy Bypass -File start.ps1 -Sample", "timeoutSec": 300 }
+  ],
+  "session": { "autoMatchCwd": false, "autoPinArtifacts": false }
+}
